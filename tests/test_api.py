@@ -65,3 +65,38 @@ def test_unknown_api_route_is_json_404(client):
     res = client.get("/api/nothing")
     assert res.status_code == 404
     assert "error" in res.get_json()
+
+
+class FakeEnv:
+    def __init__(self, **values):
+        self.__dict__.update(values)
+
+
+def test_web_step_limit_defaults_to_free_plan_budget(client):
+    from api import DEFAULT_WEB_MAX_STEPS
+    # Counting to 1000 takes ~7000 steps: too many for the free-plan default.
+    res = client.post("/api/run", json={"code": "i = 0; pamene i < 1000 { i += 1; }"})
+    errors = res.get_json()["errors"]
+    assert "took too long" in errors
+    assert f"{DEFAULT_WEB_MAX_STEPS:,} steps" in errors
+
+
+def test_examples_fit_in_the_web_step_limit(client):
+    from pathlib import Path
+    for path in (Path(__file__).parent.parent / "public" / "examples").glob("*.ny"):
+        res = client.post("/api/run", json={"code": path.read_text(encoding="utf-8")})
+        assert res.get_json()["errors"] == "", path.name
+
+
+def test_max_steps_var_from_worker_env_raises_the_limit(client):
+    env = {"workers.env": FakeEnv(MAX_STEPS="1000000")}
+    res = client.post("/api/run", json={"code": "i = 0; pamene i < 1000 { i += 1; }"}, environ_overrides=env)
+    assert res.get_json()["errors"] == ""
+    res = client.get("/api/keywords", environ_overrides=env)
+    assert res.get_json()["max_steps"] == 1_000_000
+
+
+def test_bad_max_steps_var_falls_back_to_default(client):
+    from api import DEFAULT_WEB_MAX_STEPS
+    res = client.get("/api/keywords", environ_overrides={"workers.env": FakeEnv(MAX_STEPS="lots")})
+    assert res.get_json()["max_steps"] == DEFAULT_WEB_MAX_STEPS

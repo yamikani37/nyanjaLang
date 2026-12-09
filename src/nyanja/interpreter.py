@@ -107,7 +107,9 @@ class Interpreter:
         if self.max_steps is not None and self.steps > self.max_steps:
             raise NyanjaError(
                 "Pulogalamu yatenga nthawi yayitali",
-                "Program took too long — check your pamene loop",
+                f"Program took too long — check your pamene loop. "
+                f"It may run at most {self.max_steps:,} steps here; "
+                f"the `nyanja` command on your computer has no limit",
                 node.line,
             )
 
