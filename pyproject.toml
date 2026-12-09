@@ -1,0 +1,31 @@
+[project]
+name = "nyanja"
+version = "0.2.0"
+description = "NyanjaLang: a small programming language with Nyanja keywords, a CLI and a web IDE."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = ["flask"]
+
+[project.scripts]
+nyanja = "nyanja.cli:main"
+
+[project.urls]
+Homepage = "https://nylang.iamyami.com"
+Repository = "https://github.com/yamikani37/nyanjaLang"
+Issues = "https://github.com/yamikani37/nyanjaLang/issues"
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk", "pytest"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["nyanja"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

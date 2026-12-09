@@ -1,5 +1,18 @@
-nyuu/
-venv/
-*.egg-info/
+# Python
 __pycache__/
-tests/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Cloudflare / Node
+.wrangler/
+node_modules/
+python_modules/
+.dev.vars*
+
+# Local-only design references, never published
+reference/
