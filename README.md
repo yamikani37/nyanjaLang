@@ -1,4 +1,8 @@
-# NyanjaLang
+<p align="center"><img src="public/brand/logo.svg" width="96" height="96" alt="NyanjaLang logo: one copper stroke writing n and y"></p>
+
+<h1 align="center">NyanjaLang</h1>
+<p align="center"><b>Kodi m'Chinyanja · Code in Nyanja</b></p>
+
 
 **NyanjaLang** is a small programming language whose keywords are in Nyanja (Chinyanja). It's for people who want to learn to code in a language they speak, and for anyone curious how a programming language is built. It's small enough to read in an afternoon.
 

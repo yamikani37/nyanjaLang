@@ -86,14 +86,10 @@ button { cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
 .brand:hover { color: var(--text); }
 
-.logo {
-  display: grid; place-items: center;
-  width: 34px; height: 34px; border-radius: 8px;
-  background: var(--accent); color: var(--on-accent);
-  font: 600 14px var(--mono);
-}
+.logo { display: block; width: 34px; height: 34px; flex: none; }
 
-.wordmark { font: 700 19px var(--display); letter-spacing: -0.01em; }
+.wordmark { font: 700 19px var(--display); letter-spacing: -0.025em; }
+.wordmark span { color: var(--accent); }
 
 .pill {
   padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px;
@@ -367,7 +363,7 @@ button.error-card:hover { border-color: #7A3D3D; }
   :root { --code-size: 13px; --code-line: 22px; --code-pad: 14px; }
 
   .top { padding: 8px 8px 8px 16px; gap: 10px; }
-  .logo { width: 32px; height: 32px; font-size: 13px; }
+  .logo { width: 32px; height: 32px; }
   .wordmark { font-size: 18px; }
 
   .phone-tabs { gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid var(--border); }

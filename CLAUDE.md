@@ -37,5 +37,6 @@ uv run pywrangler deploy         # manual deploy (normally GitHub Actions does i
 - Keep the web safety limits: the step counter, depth cap, output cap and 20 KB code cap. The Worker has a CPU limit, and these turn a hard kill into a friendly error.
 - The IDE stays dependency-free: no framework, bundler or CDN libraries (Google Fonts is the only external request). Use real `<button>`/`<label>` elements, visible focus rings, `aria-live` output, text contrast of at least 4.5:1 and 44px touch targets on phones.
 - Colours: bg `#14161A`, editor `#1B1E23`, output `#121418`, chrome `#181B20`, borders `#2A2E35`, text `#E6E3DC`, muted `#9EA3AB`, copper accent `#E0874A` with text `#1A120B` on it.
+- Logo: the primary mark is one continuous stroke writing "ny", dark ink `#1A120B` on a copper rounded square (`public/brand/logo.svg`). The wordmark is Nyanja + copper **Lang**, set in Space Grotesk 700, and the tagline is "Kodi m'Chinyanja · Code in Nyanja". Ink (`logo-ink.svg`) and stroke-only (`logo-stroke.svg`) versions exist. The favicon uses a heavier stroke (7–8) for small sizes. Don't use the other logo directions (braces, speech bubble, cursor).
 - `reference/` is local-only design material and is git-ignored. Never commit it.
 - Contributors are asked to write learning notes and avoid heavy AI use (CONTRIBUTING.md), so keep code approachable.
