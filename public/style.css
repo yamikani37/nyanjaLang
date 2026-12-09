@@ -53,6 +53,9 @@ a { color: var(--accent); }
 a:hover { color: var(--accent-hover); }
 
 button, select, input, textarea { font: inherit; color: inherit; }
+
+/* Show code exactly as typed: no ligatures turning <= into ≤ or != into ≠. */
+code, pre, kbd, textarea, .editor, .output, .gutter { font-variant-ligatures: none; }
 button { cursor: pointer; }
 
 :focus-visible {
