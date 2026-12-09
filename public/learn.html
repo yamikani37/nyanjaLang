@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ny">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phunzirani · Learn NyanjaLang</title>
+  <meta name="description" content="Learn NyanjaLang, a small programming language with Nyanja keywords: printing, variables, maths, ngati, pamene and nchito, with examples you can run.">
+  <meta name="theme-color" content="#181B20">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/brand/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/learn.css">
+  <script src="/highlight.js" defer></script>
+  <script src="/learn.js" defer></script>
+</head>
+<body class="page">
+  <a class="skip" href="#content">Pitani ku nkhani · Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="NyanjaLang editor">
+      <img class="logo" src="/brand/logo.svg" alt="" width="34" height="34">
+      <span class="wordmark">Nyanja<span>Lang</span></span>
+      <span class="pill" data-version>v0.2</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Lembani · Code</a>
+      <a href="/learn" aria-current="page">Phunzirani · Learn</a>
+      <a href="https://github.com/yamikani37/nyanjaLang">GitHub</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn run" href="/">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      Tsegulani · Open editor
+    </a>
+  </header>
+
+  <div class="learn">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="eyebrow">Mitu · Contents</h2>
+      <ol>
+        <li><a href="#yambani">Yambani · Start</a></li>
+        <li><a href="#lembani">Lembani · Printing</a></li>
+        <li><a href="#zosintha">Zosintha · Variables</a></li>
+        <li><a href="#masamu">Masamu · Maths</a></li>
+        <li><a href="#ngati">Ngati · Decisions</a></li>
+        <li><a href="#pamene">Pamene · Loops</a></li>
+        <li><a href="#nchito">Nchito · Functions</a></li>
+        <li><a href="#mavuto">Mavuto · Errors</a></li>
+        <li><a href="#mawu">Mawu · All keywords</a></li>
+        <li><a href="#kompyuta">Pa kompyuta · On your computer</a></li>
+        <li><a href="#thandizani">Thandizani · Help build it</a></li>
+      </ol>
+    </nav>
+
+    <main id="content" class="article">
+      <section id="yambani" class="hero">
+        <p class="eyebrow">Phunzirani · Learn</p>
+        <h1>Lembani khodi mu Chinyanja.<br><span>Write code in Nyanja.</span></h1>
+        <p class="lead">NyanjaLang is a small programming language whose keywords are Nyanja words: <code>lembani</code> prints, <code>ngati</code> decides, <code>pamene</code> repeats and <code>nchito</code> makes a function. Everything on this page runs in your browser. Press <strong>Yesani · Try it</strong> under any example to open it in the editor.</p>
+        <p class="lead">You don't need to have programmed before. Read from the top, try each example, then change it and see what happens.</p>
+      </section>
+
+      <section id="lembani">
+        <h2><span class="num">1</span> Lembani · Printing</h2>
+        <p><code>lembani</code> ("write") shows a value in the output. Text goes in double quotes, and every statement ends with <code>;</code>.</p>
+        <figure class="example">
+<pre class="sample" data-example>// Mzere uwu ndi ndemanga: kompyuta siiwerenga
+// This line is a comment: the computer skips it
+lembani "Moni, dziko!";
+lembani 2026;</pre>
+<pre class="out" data-output>Moni, dziko!
+2026</pre>
+        </figure>
+        <p>Lines that start with <code>//</code> are comments. They're notes for people, and the program ignores them.</p>
+      </section>
+
+      <section id="zosintha">
+        <h2><span class="num">2</span> Zosintha · Variables</h2>
+        <p>A variable is a name that holds a value. Give it a value with <code>=</code>, and use the name later. Names can contain letters, numbers and <code>_</code>, but can't start with a number.</p>
+        <figure class="example">
+<pre class="sample" data-example>dzina = "Chanda";
+zaka = 12;
+lembani dzina;
+lembani "Zaka: " + zaka;
+
+zaka = zaka + 1;
+lembani "Chaka chamawa: " + zaka;</pre>
+<pre class="out" data-output>Chanda
+Zaka: 12
+Chaka chamawa: 13</pre>
+        </figure>
+        <p>There are three kinds of value:</p>
+        <ul>
+          <li><strong>nambala</strong>, numbers: <code>7</code>, <code>2.5</code>, <code>-3</code></li>
+          <li><strong>mawu</strong>, text: <code>"Moni"</code></li>
+          <li><strong>choonadi / boza</strong>, true and false</li>
+        </ul>
+        <p>Using <code>+</code> with text joins things together: <code>"Zaka: " + 12</code> becomes <code>Zaka: 12</code>.</p>
+      </section>
+
+      <section id="masamu">
+        <h2><span class="num">3</span> Masamu · Maths</h2>
+        <p>You can use <code>+</code> <code>-</code> <code>*</code> <code>/</code>, and <code>%</code> for the remainder after dividing. Multiplication and division happen before addition and subtraction, just like at school. Use brackets to change the order.</p>
+        <figure class="example">
+<pre class="sample" data-example>lembani 1 + 2 * 3;
+lembani (1 + 2) * 3;
+lembani 7 / 2;
+lembani 7 % 2;
+
+ndalama = 100;
+ndalama += 50;
+ndalama -= 30;
+lembani "Ndalama zotsala: K" + ndalama;</pre>
+<pre class="out" data-output>7
+9
+3.5
+1
+Ndalama zotsala: K120</pre>
+        </figure>
+        <p><code>x += 5</code> is short for <code>x = x + 5</code>. The same works for <code>-=</code>, <code>*=</code> and <code>/=</code>.</p>
+      </section>
+
+      <section id="ngati">
+        <h2><span class="num">4</span> Ngati · Decisions</h2>
+        <p><code>ngati</code> ("if") runs a block only when its condition is true. <code>zina</code> ("else") runs when it isn't. Blocks go between <code>{</code> and <code>}</code>. To compare values, use <code>==</code> (equal), <code>!=</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>.</p>
+        <figure class="example">
+<pre class="sample" data-example>kutentha = 31;
+
+ngati kutentha >= 30 {
+    lembani "Kukutentha kwambiri lero";
+} zina ngati kutentha >= 20 {
+    lembani "Kuli bwino lero";
+} zina {
+    lembani "Kukuzizira lero";
+}</pre>
+<pre class="out" data-output>Kukutentha kwambiri lero</pre>
+        </figure>
+        <p class="tip"><strong>Yesani · Try:</strong> change <code>31</code> to <code>25</code>, then to <code>12</code>.</p>
+        <p class="note">One <code>=</code> gives a value (<code>x = 4</code>). Two <code>==</code> ask a question (<code>x == 4</code>).</p>
+      </section>
+
+      <section id="pamene">
+        <h2><span class="num">5</span> Pamene · Loops</h2>
+        <p><code>pamene</code> ("while") repeats a block as long as its condition is true. Make sure something inside the block changes, or it will repeat forever.</p>
+        <figure class="example">
+<pre class="sample" data-example>n = 1;
+pamene n <= 5 {
+    lembani n + " x 3 = " + n * 3;
+    n += 1;
+}
+lembani "Zatha!";</pre>
+<pre class="out" data-output>1 x 3 = 3
+2 x 3 = 6
+3 x 3 = 9
+4 x 3 = 12
+5 x 3 = 15
+Zatha!</pre>
+        </figure>
+        <p class="note">On this website a program may take up to <span data-max-steps>2,000</span> steps, so a loop that never ends stops with a friendly error instead of freezing. That's enough for a few hundred rounds of a small loop. The <code>nyanja</code> command on your own computer has no limit.</p>
+      </section>
+
+      <section id="nchito">
+        <h2><span class="num">6</span> Nchito · Functions</h2>
+        <p><code>nchito</code> ("work" or "job") gives a name to some code so you can use it again. Values go in through the brackets. <code>bwezera</code> ("give back") returns an answer.</p>
+        <figure class="example">
+<pre class="sample" data-example>nchito moni(dzina) {
+    lembani "Moni, " + dzina + "!";
+}
+
+nchito dera(utali, upamwamba) {
+    bwezera utali * upamwamba;
+}
+
+moni("Mwila");
+moni("Tionge");
+lembani "Dera: " + dera(4, 5);</pre>
+<pre class="out" data-output>Moni, Mwila!
+Moni, Tionge!
+Dera: 20</pre>
+        </figure>
+        <p>Variables you create inside a function belong to that function. A function can read variables from outside it, but changing them inside the function doesn't change the outside ones. A function can even call itself:</p>
+        <figure class="example">
+<pre class="sample" data-example>nchito factorial(n) {
+    ngati n <= 1 { bwezera 1; }
+    bwezera n * factorial(n - 1);
+}
+lembani factorial(6);</pre>
+<pre class="out" data-output>720</pre>
+        </figure>
+      </section>
+
+      <section id="mavuto">
+        <h2><span class="num">7</span> Mavuto · Errors</h2>
+        <p>Everyone makes mistakes when coding. When NyanjaLang can't understand something, it tells you the line and what went wrong, in Nyanja and English. Click the red card in the editor to jump to that line.</p>
+        <figure class="example">
+<pre class="sample" data-example>x = 5;
+lembani x
+lembani x + 1;</pre>
+<pre class="out error" data-output>Vuto pa mzere 2 · Error on line 2: Mwaiwala `;` kumapeto (Expected `;` at the end of the statement, but found `lembani`)</pre>
+        </figure>
+        <p>The ones you'll see most often:</p>
+        <ul>
+          <li><strong>Mwaiwala <code>;</code></strong>: a statement is missing its <code>;</code> at the end.</li>
+          <li><strong>Dzina silikudziwika</strong>: you used a name before giving it a value. Check the spelling.</li>
+          <li><strong>Mwaiwala <code>}</code></strong>: a block was opened with <code>{</code> but never closed.</li>
+          <li><strong>Pulogalamu yatenga nthawi yayitali</strong>: a <code>pamene</code> loop never stops. Check that its condition eventually becomes false.</li>
+        </ul>
+      </section>
+
+      <section id="mawu">
+        <h2><span class="num">8</span> Mawu · All keywords</h2>
+        <p>These are every keyword in the language. The greyed-out ones are reserved for features that haven't been built yet. Each one is an open issue someone could take on.</p>
+        <div class="table-wrap">
+          <table class="kw-table">
+            <thead><tr><th scope="col">Nyanja</th><th scope="col">English</th><th scope="col">Status</th></tr></thead>
+            <tbody data-keyword-rows>
+              <tr><td><code>lembani</code></td><td>print</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>nchito</code></td><td>function</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>bwezera</code></td><td>return</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>ngati</code></td><td>if</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>zina</code></td><td>else</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>pamene</code></td><td>while</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>choonadi</code></td><td>true</td><td>Ikugwira · works</td></tr>
+              <tr><td><code>boza</code></td><td>false</td><td>Ikugwira · works</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="kompyuta">
+        <h2><span class="num">9</span> Pa kompyuta · On your computer</h2>
+        <p>You can also run NyanjaLang files (<code>.ny</code>) in a terminal. Install <a href="https://docs.astral.sh/uv/">uv</a>, then run:</p>
+<pre class="shell">git clone https://github.com/yamikani37/nyanjaLang.git
+cd nyanjaLang
+uv sync
+uv run nyanja public/examples/moni.ny</pre>
+        <p>Write your own program in any text editor, save it as <code>pulogalamu.ny</code>, and run <code>uv run nyanja pulogalamu.ny</code>.</p>
+      </section>
+
+      <section id="thandizani">
+        <h2><span class="num">10</span> Thandizani · Help build it</h2>
+        <p>NyanjaLang is a learn-together project: the best way to understand a programming language is to add something to one. Pick an issue labelled <code>good first issue</code>, such as adding <code>ndi</code>/<code>kapena</code> (and/or) or <code>chokani</code> (break), and write a short note about what you learned.</p>
+        <p><a class="btn ghost" href="https://github.com/yamikani37/nyanjaLang/issues">Onani ntchito · See open issues</a>
+           <a class="btn ghost" href="https://github.com/yamikani37/nyanjaLang/blob/master/CONTRIBUTING.md">Momwe mungathandizire · How to contribute</a></p>
+      </section>
+
+      <aside class="maker" aria-labelledby="maker-title">
+        <img class="logo" src="/brand/logo.svg" alt="" width="34" height="34">
+        <div>
+          <h2 id="maker-title">Yopangidwa ndi Yami · Made in Zambia</h2>
+          <p>NyanjaLang is made by Yamikani Phiri (Yami) in Zambia, so people can learn to code in a language they already speak. You'll find more of my work on my website.</p>
+          <p><a class="btn run" href="https://iamyami.com">Pitani ku iamyami.com · Visit my website</a></p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="statusbar page-footer">
+    <span data-version-label>NyanjaLang 0.2</span>
+    <span>GPL-3.0</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/yamikani37/nyanjaLang">GitHub</a>
+    <a href="https://iamyami.com">Yopangidwa ndi Yami · Made in Zambia</a>
+  </footer>
+</body>
+</html>

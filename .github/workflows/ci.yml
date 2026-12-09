@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --locked
+      - name: Tests
+        run: uv run pytest -v
+      - name: CLI runs every example
+        run: |
+          for f in public/examples/*.ny; do
+            echo "== $f"
+            uv run nyanja "$f"
+          done

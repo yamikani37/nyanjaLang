@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ny">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NyanjaLang · Kodi m'Chinyanja · Code in Nyanja</title>
+  <meta name="description" content="NyanjaLang: a small programming language with Nyanja keywords. Write and run code in your browser.">
+  <meta name="theme-color" content="#181B20">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/brand/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/highlight.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#code">Pitani ku khodi · Skip to code</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="NyanjaLang home">
+      <img class="logo" src="/brand/logo.svg" alt="" width="34" height="34">
+      <span class="wordmark">Nyanja<span>Lang</span></span>
+      <span class="pill" data-version>v0.2</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current="page">Lembani · Code</a>
+      <a href="/learn">Phunzirani · Learn</a>
+      <a href="https://github.com/yamikani37/nyanjaLang">GitHub</a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <label class="examples desktop-only">Zitsanzo · Examples
+      <select id="example-select">
+        <option value="">Sankhani…</option>
+      </select>
+    </label>
+
+    <button type="button" class="btn ghost desktop-only" data-action="share">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Gawani · Share
+    </button>
+
+    <button type="button" class="btn run desktop-only" data-action="run" aria-keyshortcuts="Control+Enter Meta+Enter">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      Thamangani · Run
+      <kbd data-run-hint>Ctrl ↵</kbd>
+    </button>
+
+    <button type="button" class="icon-btn phone-only" id="menu-open" aria-label="Menyu · Menu" aria-haspopup="dialog">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <div class="phone-tabs phone-only" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-code" aria-controls="editor-panel" aria-selected="true">Lembani · Code</button>
+    <button type="button" role="tab" id="tab-output" aria-controls="output-panel" aria-selected="false">Zotsatira · Output</button>
+  </div>
+
+  <main class="workspace" data-view="code">
+    <aside class="sidebar" aria-labelledby="kw-title">
+      <h2 id="kw-title" class="eyebrow">Mawu · Keywords</h2>
+      <ul class="keywords" data-keywords></ul>
+      <p class="help">Mukufuna kuthandiza? Help build the language —
+        <a href="https://github.com/yamikani37/nyanjaLang/issues">see open issues</a>.</p>
+    </aside>
+
+    <section class="editor-panel" id="editor-panel" aria-label="Editor">
+      <div class="file-tabs">
+        <div class="file-list" role="tablist" aria-label="Mafayilo · Files" data-files></div>
+        <button type="button" class="icon-btn small" data-action="new-file" aria-label="Fayilo yatsopano · New file">+</button>
+      </div>
+      <div class="editor">
+        <div class="gutter" aria-hidden="true" data-gutter>1</div>
+        <div class="code-wrap">
+          <pre class="highlight" aria-hidden="true"><code data-highlight></code></pre>
+          <label for="code" class="sr-only">Khodi · Code. Tab inserts spaces; press Escape then Tab to leave the editor.</label>
+          <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+        </div>
+      </div>
+      <div class="helper-keys phone-only" aria-label="Zilembo zothandiza · Helper keys">
+        <button type="button" data-insert="{">{</button>
+        <button type="button" data-insert="}">}</button>
+        <button type="button" data-insert="(">(</button>
+        <button type="button" data-insert=")">)</button>
+        <button type="button" data-insert=";">;</button>
+        <button type="button" data-insert="&quot;">"</button>
+        <button type="button" data-insert="lembani ">lembani</button>
+        <button type="button" data-insert="pamene ">pamene</button>
+        <button type="button" data-insert="ngati ">ngati</button>
+        <button type="button" data-insert="    " aria-label="Tab">⇥</button>
+      </div>
+    </section>
+
+    <section class="output-panel" id="output-panel" aria-labelledby="output-title">
+      <div class="output-head">
+        <h2 id="output-title">Zotsatira · Output</h2>
+        <div class="status" data-status role="status"></div>
+        <div class="spacer"></div>
+        <button type="button" class="btn small ghost" data-action="clear">Chotsani · Clear</button>
+      </div>
+      <div class="output" data-output aria-live="polite">
+        <p class="hint">Dinani <strong>Thamangani · Run</strong> kuti muone zotsatira.<br>Press Run to see what your program prints.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span data-cursor>Mzere 1, Ndime 1</span>
+    <span>UTF-8</span>
+    <span data-version-label>NyanjaLang 0.2</span>
+    <span class="spacer"></span>
+    <span>nylang.iamyami.com</span>
+    <a class="credit" href="https://iamyami.com">Yopangidwa ndi Yami · Made in Zambia</a>
+  </footer>
+
+  <div class="bottom-bar phone-only">
+    <button type="button" class="btn ghost big" data-action="examples">Zitsanzo · Examples</button>
+    <button type="button" class="btn run big" data-action="run">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      Thamangani · Run
+    </button>
+  </div>
+
+  <dialog class="sheet" id="menu" aria-labelledby="menu-title">
+    <div class="sheet-head">
+      <h2 id="menu-title">Menyu · Menu</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Tsekani · Close">✕</button>
+    </div>
+    <nav class="sheet-nav" aria-label="Main">
+      <a href="/" aria-current="page">Lembani · Code</a>
+      <a href="/learn">Phunzirani · Learn</a>
+      <a href="https://github.com/yamikani37/nyanjaLang">GitHub</a>
+      <button type="button" data-action="share">Gawani · Share</button>
+    </nav>
+    <h3 class="eyebrow">Mawu · Keywords</h3>
+    <ul class="keywords" data-keywords></ul>
+    <p class="help">Mukufuna kuthandiza? Help build the language —
+      <a href="https://github.com/yamikani37/nyanjaLang/issues">see open issues</a>.</p>
+    <p class="sheet-credit"><a href="https://iamyami.com">Yopangidwa ndi Yami · Made in Zambia</a></p>
+  </dialog>
+
+  <dialog class="sheet" id="examples" aria-labelledby="examples-title">
+    <div class="sheet-head">
+      <h2 id="examples-title">Zitsanzo · Examples</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Tsekani · Close">✕</button>
+    </div>
+    <ul class="example-list" data-example-list></ul>
+  </dialog>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
