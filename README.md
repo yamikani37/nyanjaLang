@@ -2,7 +2,7 @@
 
 **NyanjaLang** is a small programming language whose keywords are in Nyanja (Chinyanja). It's for people who want to learn to code in a language they speak, and for anyone curious how a programming language is built. It's small enough to read in an afternoon.
 
-**Try it in your browser: [nylang.iamyami.com](https://nylang.iamyami.com)**
+**Try it in your browser: [nylang.iamyami.com](https://nylang.iamyami.com)**. New to it? Start with the step-by-step guide at [nylang.iamyami.com/learn](https://nylang.iamyami.com/learn).
 
 ```nyanja
 // Moni! Programu yanu yoyamba
@@ -54,7 +54,7 @@ Reserved for the future, and each one is an open issue you can take on: `ndi` (a
 - Variables made inside a function stay inside it. `ngati` and `pamene` blocks share the variables around them.
 - Errors tell you the line, in Nyanja and English: `Vuto pa mzere 3 · Error on line 3: …`
 
-More examples are in [`public/examples/`](public/examples). They're also in the IDE under **Zitsanzo · Examples**.
+For a full walkthrough with examples you can run, see the [Learn page](https://nylang.iamyami.com/learn). More examples are in [`public/examples/`](public/examples). They're also in the IDE under **Zitsanzo · Examples**.
 
 ---
 
@@ -102,13 +102,13 @@ src/nyanja/runtime.py      run(code) → output, errors, line, ms
 src/nyanja/cli.py          the `nyanja` command
 src/api.py                 Flask API: POST /api/run, GET /api/keywords
 src/worker.py              Cloudflare Worker entrypoint
-public/                    the IDE (plain HTML/CSS/JS, no build step) and examples
+public/                    the IDE, the /learn page (plain HTML/CSS/JS, no build step) and examples
 tests/                     pytest, including golden tests for every example
 ```
 
 The website is a [Cloudflare Python Worker](https://developers.cloudflare.com/workers/languages/python/). Cloudflare serves the files in `public/` directly. Only `/api/*` requests run Python.
 
-On the web, programs stop after about a million steps, 100 nested function calls or 64 KB of output. You get a friendly error instead of a hang.
+On the web, a program may run up to 2,000 steps, 100 nested function calls and 64 KB of output. Past that you get a friendly error instead of a hang. The step limit keeps each request inside the Cloudflare free plan's 10 ms CPU limit. It's the `MAX_STEPS` variable in [`wrangler.toml`](wrangler.toml): on a paid plan, raise it (e.g. to `1000000`) and add `[limits] cpu_ms = 30000`. The `nyanja` command on your computer has no step limit.
 
 ## Deploying
 
@@ -123,4 +123,4 @@ To deploy by hand instead, run `uv run pywrangler deploy` (it asks you to log in
 
 NyanjaLang is a learn-together project. Pick an issue labelled `good first issue`, `medium` or `hard`, and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-Made in Zambia by [Yamikani Phiri](https://www.linkedin.com/in/phiriyamikani/). Licensed under GPL-3.0.
+Made in Zambia by Yamikani Phiri (Yami). See more of my work at **[iamyami.com](https://iamyami.com)**. Licensed under GPL-3.0.
