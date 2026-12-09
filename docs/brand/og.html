@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Source for public/brand/og.png (the Open Graph / social share image).
+  Regenerate with:
+    google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+      --run-all-compositor-stages-before-draw --virtual-time-budget=20000 --screenshot=public/brand/og.png docs/brand/og.html
+-->
+<html lang="ny">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=block">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    display: flex; align-items: center; gap: 56px;
+    padding: 0 72px;
+    background:
+      radial-gradient(900px 500px at 0% 0%, rgba(224,135,74,0.16), transparent 60%),
+      #14161A;
+    color: #E6E3DC;
+    font-family: Inter, sans-serif;
+  }
+  body::after {  /* copper rule along the bottom */
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #E0874A;
+  }
+  .left { flex: 1; min-width: 0; }
+  .mark { width: 112px; height: 112px; display: block; margin-bottom: 36px; }
+  h1 {
+    margin: 0;
+    font: 700 84px/1 "Space Grotesk", sans-serif; letter-spacing: -0.03em;
+  }
+  h1 span { color: #E0874A; }
+  .tag { margin: 18px 0 0; font-size: 30px; color: #B9BDC4; }
+  .url {
+    display: inline-block; margin-top: 44px;
+    padding: 10px 18px; border: 1px solid #2A2E35; border-radius: 999px;
+    font: 500 22px "JetBrains Mono", monospace; color: #E6E3DC;
+  }
+  .card {
+    width: 460px; flex: none;
+    border: 1px solid #2A2E35; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
+  .tabs { display: flex; background: #181B20; border-bottom: 1px solid #2A2E35; }
+  .tabs div { padding: 12px 18px; font: 15px "JetBrains Mono", monospace; border-bottom: 2px solid #E0874A; }
+  pre { margin: 0; padding: 18px 22px; font: 19px/30px "JetBrains Mono", monospace; font-variant-ligatures: none; }
+  .code { background: #1B1E23; }
+  .out { background: #121418; border-top: 1px solid #2A2E35; color: #E6E3DC; }
+  .out .ok { color: #A8D08D; font: 500 14px Inter, sans-serif; display: block; margin-bottom: 4px; }
+  .k { color: #E0874A; font-weight: 600; } .s { color: #A8D08D; } .n { color: #E7C36A; }
+  .f { color: #8FB8DE; } .c { color: #8A958F; font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#E0874A"/><path transform="translate(0 -3)" d="M12 42V22a9 9 0 0 1 18 0v20M34 22v9a9 9 0 0 0 18 0M52 22v24a8 8 0 0 1-8 8h-6" fill="none" stroke="#1A120B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Nyanja<span>Lang</span></h1>
+    <p class="tag">Kodi m'Chinyanja · Code in Nyanja</p>
+    <span class="url">nylang.iamyami.com</span>
+  </div>
+  <div class="card">
+    <div class="tabs"><div>moni.ny</div></div>
+<pre class="code"><span class="k">nchito</span> <span class="f">moni</span>(dzina) {
+    <span class="k">lembani</span> <span class="s">"Moni, "</span> + dzina;
+}
+<span class="f">moni</span>(<span class="s">"Zambia"</span>);
+
+x = <span class="n">1</span>;
+<span class="k">pamene</span> x &lt;= <span class="n">3</span> {
+    <span class="k">lembani</span> x;
+    x += <span class="n">1</span>;
+}</pre>
+<pre class="out"><span class="ok">● Zatheka</span>Moni, Zambia
+1
+2
+3</pre>
+  </div>
+</body>
+</html>
